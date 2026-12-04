@@ -25,7 +25,7 @@ const destinations = {
         description: "Lagoa natural de águas calmas.",
         image: "/images/baia.jpg",
       },
-    
+
       {
         id: "fontainhas",
         name: "Fontainhas",
@@ -122,7 +122,7 @@ export default function Destinations() {
   return (
     <section
       id="destinations"
-      className="overflow-hidden bg-[#F5F7F2] py-20 sm:py-24 lg:py-28"
+      className="overflow-hidden bg-[#F5F7F2] py-10 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1500px] px-6 sm:px-10 lg:px-12">
         {/* HEADER */}
@@ -151,8 +151,84 @@ export default function Destinations() {
           </h2>
         </motion.div>
 
-        {/* DESTINATIONS GRID */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[150px] lg:gap-4">
+        {/* MOBILE DESTINATIONS CAROUSEL */}
+        <div className="-mx-6 lg:hidden">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scrollbar-hide">
+            {content.places.map((place, index) => (
+              <motion.article
+                key={place.id}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.08,
+                }}
+                className="group relative h-[430px] w-[84%] min-w-[84%] snap-start overflow-hidden rounded-[24px] bg-[#071C14] shadow-lg sm:h-[480px] sm:w-[65%] sm:min-w-[65%]"
+              >
+                {/* IMAGE */}
+                <Image
+                  src={place.image}
+                  alt={`${place.name} - ${place.island}`}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 640px) 84vw, 65vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+
+                {/* GRADIENT */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020A06]/95 via-[#020A06]/25 to-black/10" />
+
+                {/* TOP BADGES */}
+                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                  <span className="rounded-full border border-white/25 bg-black/25 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-md">
+                    {place.island}
+                  </span>
+
+                  {place.featured && (
+                    <span className="rounded-full bg-[#35D481] px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-[#071C14]">
+                      {locale === "pt" ? "Destaque" : "Featured"}
+                    </span>
+                  )}
+                </div>
+
+                {/* CONTENT */}
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <span className="mb-3 block text-[9px] font-bold uppercase tracking-[0.25em] text-[#35D481]">
+                    {locale === "pt" ? "Descubra" : "Discover"}
+                  </span>
+
+                  <h3 className="text-3xl font-bold leading-tight tracking-tight text-white">
+                    {place.name}
+                  </h3>
+
+                  <p className="mt-2 max-w-[280px] text-sm leading-relaxed text-white/75">
+                    {place.description}
+                  </p>
+
+                  <div className="mt-5 h-px w-full bg-white/20" />
+
+                  <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(content.places.length).padStart(2, "0")}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* SWIPE INDICATOR */}
+          <div className="flex items-center justify-center gap-3 px-6 pt-2">
+            <span className="h-px w-8 bg-[#008C57]/40" />
+            <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#008C57]">
+              {locale === "pt" ? "Deslize para explorar" : "Swipe to explore"}
+            </p>
+            <span className="h-px w-8 bg-[#008C57]/40" />
+          </div>
+        </div>
+
+        {/* DESKTOP DESTINATIONS GRID */}
+        <div className="hidden grid-cols-2 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-3 lg:auto-rows-[150px] lg:gap-4">
           {content.places.map((place, index) => (
             <motion.article
               key={place.id}
@@ -171,22 +247,17 @@ export default function Destinations() {
                   : "min-h-[350px] lg:min-h-0"
               }`}
             >
-              {/* IMAGE */}
               <Image
                 src={place.image}
-                alt={`${place.name} - ${place.island}, ${
-                  locale === "pt" ? "Cabo Verde" : "Cape Verde"
-                }`}
+                alt={`${place.name} - ${place.island}`}
                 fill
                 priority={index === 0}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-110"
               />
 
-              {/* GRADIENT OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#020A06]/95 via-[#020A06]/35 to-transparent transition-opacity duration-500 group-hover:from-[#020A06]/90" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020A06]/95 via-[#020A06]/35 to-transparent" />
 
-              {/* TOP BADGE */}
               <div className="absolute left-5 top-5 flex items-center gap-2">
                 <span className="rounded-full border border-white/25 bg-black/20 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
                   {place.island}
@@ -199,22 +270,15 @@ export default function Destinations() {
                 )}
               </div>
 
-              {/* CONTENT */}
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
-                <div className="max-w-[85%] translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-                  <h3 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
-                    {place.name}
-                  </h3>
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <h3 className="text-xl font-bold leading-tight text-white sm:text-2xl">
+                  {place.name}
+                </h3>
 
-                  <p className="mt-2 line-clamp-2 max-w-sm text-xs leading-relaxed text-white/75 sm:text-sm">
-                    {place.description}
-                  </p>
-                </div>
-
-                {/* DECORATIVE ARROW */}
+                <p className="mt-2 max-w-sm text-xs leading-relaxed text-white/75 sm:text-sm">
+                  {place.description}
+                </p>
               </div>
-
-              {/* HOVER BORDER */}
             </motion.article>
           ))}
         </div>

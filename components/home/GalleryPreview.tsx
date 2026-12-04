@@ -46,7 +46,7 @@ const translations = {
   pt: {
     eyebrow: "Galeria",
     title: "Momentos que",
-    highlight: "ficam na memória.",
+    highlight: "ficam na memória",
     subtitle:
       "Cada paisagem conta uma história. Descubra a beleza de Cabo Verde através das nossas experiências.",
     view: "Ver fotografia",

@@ -18,7 +18,7 @@ export default function GalleryPageContent({
     language === "PT"
       ? {
           eyebrow: "A nossa galeria",
-          heading: "Cabo Verde em imagens.",
+          heading: "Cabo Verde em imagens",
           description:
             "Cada fotografia conta uma história. Descubra paisagens, destinos e momentos únicos das nossas experiências.",
           photos: "Fotografias",
@@ -71,10 +71,9 @@ export default function GalleryPageContent({
             <div className="flex items-center gap-3">
               <Camera size={28} className="text-[#00965E]" />
               <div>
-                <p className="text-2xl font-bold text-[#071C14]">
+                <p className="text-2xl font-bold text-[#00965E]">
                   {images.length}
                 </p>
-                <p className="text-xs text-gray-500">{content.photos}</p>
               </div>
             </div>
           </div>

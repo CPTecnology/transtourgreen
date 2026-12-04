@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Compass,
   CalendarDays,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/anguageProvider";
+import { getLocalDateInputValue } from "@/lib/whatsapp";
 
 const experiences = [
   {
@@ -38,17 +39,25 @@ const experiences = [
 export default function BookingSearch() {
   const router = useRouter();
   const locale = useLocale();
+
   const [experience, setExperience] = useState("");
   const [date, setDate] = useState("");
   const [people, setPeople] = useState("2");
-  const [minDate, setMinDate] = useState("");
+  const dateInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (dateInputRef.current) {
+      dateInputRef.current.min = getLocalDateInputValue(new Date());
+    }
+  }, []);
+
   const t =
     locale === "pt"
       ? {
           experience: "Experiência",
           allExperiences: "Todas as experiências",
           date: "Data",
-          people: "Pessoas",
+          people: "Participantes",
           person: "pessoa",
           peoplePlural: "pessoas",
           book: "Pedir reserva",
@@ -57,57 +66,41 @@ export default function BookingSearch() {
           experience: "Experience",
           allExperiences: "All experiences",
           date: "Date",
-          people: "People",
+          people: "Participants",
           person: "person",
           peoplePlural: "people",
           book: "Request booking",
         };
 
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const today = new Date();
-      setMinDate([
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, "0"),
-        String(today.getDate()).padStart(2, "0"),
-      ].join("-"));
-    });
+  const handleBooking = () => {
+    const params = new URLSearchParams();
 
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
+    if (experience) params.set("experience", experience);
+    if (date) params.set("date", date);
 
-  
-const handleBooking = () => {
-  const params = new URLSearchParams();
+    params.set("people", people);
 
-  if (experience) params.set("experience", experience);
-  if (date) params.set("date", date);
-
-  params.set("people", people);
-
-  router.push(`/reservar?${params.toString()}`);
-};
-
+    router.push(`/reservar?${params.toString()}`);
+  };
 
   return (
-    <section className="relative z-20 mx-auto -mt-[78px] w-full max-w-[1450px] px-4 sm:px-8 lg:px-12">
-
-      <div className="rounded-[28px] border border-black/[0.03] bg-white p-3 shadow-[0_25px_65px_rgba(0,0,0,0.16)] sm:p-4 lg:rounded-[38px]">
+    <section className="relative z-20 mx-auto -mt-10 w-full max-w-[1450px] px-4 sm:-mt-14 sm:px-8 lg:-mt-[78px] lg:px-12">
+      <div className="rounded-[24px] border border-black/[0.04] bg-white p-3 shadow-[0_18px_50px_rgba(0,0,0,0.12)] sm:rounded-[30px] sm:p-4 lg:rounded-[36px] lg:p-4">
 
         <div className="grid grid-cols-1 gap-2 md:grid-cols-[1.5fr_1fr_0.85fr_auto] md:items-center md:gap-0">
 
           {/* EXPERIENCE */}
-          <div className="relative flex min-h-[76px] items-center gap-4 rounded-2xl px-4 transition-colors hover:bg-[#F5F7F2] sm:px-5 md:border-r md:border-black/5">
-
+          <div className="flex min-h-[68px] items-center gap-3 rounded-xl px-3 transition-colors hover:bg-[#F5F7F2] sm:min-h-[76px] sm:gap-4 sm:px-5 md:border-r md:border-black/5">
             <Compass
-              size={23}
-              className="shrink-0 text-[#008C57]"
+              size={26}
+              strokeWidth={1.8}
+              className="shrink-0 text-[#008C57] sm:size-8"
             />
 
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="booking-experience"
-                className="mb-1 block text-xs font-bold uppercase tracking-[0.16em] text-[#68766E]"
+                className="mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#68766E] sm:text-xs"
               >
                 {t.experience}
               </label>
@@ -129,52 +122,52 @@ const handleBooking = () => {
                 </select>
 
                 <ChevronDown
-                  size={17}
-                  className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[#101B15]"
+                  size={16}
+                  className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[#68766E]"
                 />
               </div>
             </div>
           </div>
 
           {/* DATE */}
-          <div className="flex min-h-[76px] items-center gap-4 rounded-2xl px-4 transition-colors hover:bg-[#F5F7F2] sm:px-5 md:border-r md:border-black/5">
-
+          <div className="flex min-h-[68px] items-center gap-3 rounded-xl px-3 transition-colors hover:bg-[#F5F7F2] sm:min-h-[76px] sm:gap-4 sm:px-5 md:border-r md:border-black/5">
             <CalendarDays
-              size={23}
-              className="shrink-0 text-[#008C57]"
+              size={26}
+              strokeWidth={1.8}
+              className="shrink-0 text-[#008C57] sm:size-8"
             />
 
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="booking-date"
-                className="mb-1 block text-xs font-bold uppercase tracking-[0.16em] text-[#68766E]"
+                className="mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#68766E] sm:text-xs"
               >
                 {t.date}
               </label>
 
               <input
+                ref={dateInputRef}
                 id="booking-date"
                 type="date"
-                min={minDate}
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full cursor-pointer bg-transparent text-sm font-semibold text-[#101B15] outline-none sm:text-base"
+                className="w-full min-w-0 cursor-pointer bg-transparent text-sm font-semibold text-[#101B15] outline-none sm:text-base"
               />
             </div>
           </div>
 
           {/* PEOPLE */}
-          <div className="flex min-h-[76px] items-center gap-4 rounded-2xl px-4 transition-colors hover:bg-[#F5F7F2] sm:px-5 md:border-r md:border-black/5">
-
+          <div className="flex min-h-[68px] items-center gap-3 rounded-xl px-3 transition-colors hover:bg-[#F5F7F2] sm:min-h-[76px] sm:gap-4 sm:px-5 md:border-r md:border-black/5">
             <Users
-              size={23}
-              className="shrink-0 text-[#008C57]"
+              size={26}
+              strokeWidth={1.8}
+              className="shrink-0 text-[#008C57] sm:size-8"
             />
 
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="booking-people"
-                className="mb-1 block text-xs font-bold uppercase tracking-[0.16em] text-[#68766E]"
+                className="mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#68766E] sm:text-xs"
               >
                 {t.people}
               </label>
@@ -196,25 +189,25 @@ const handleBooking = () => {
                 </select>
 
                 <ChevronDown
-                  size={17}
-                  className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[#101B15]"
+                  size={16}
+                  className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[#68766E]"
                 />
               </div>
             </div>
           </div>
 
-          {/* SEARCH BUTTON */}
-          <div className="p-1 md:pl-4">
+          {/* BUTTON */}
+          <div className="pt-1 md:pl-4 md:pt-0">
             <button
               type="button"
               onClick={handleBooking}
-              className="group flex min-h-[70px] w-full items-center justify-center gap-3 rounded-[23px] bg-[#008C57] px-7 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#19B866] hover:shadow-lg hover:shadow-[#008C57]/20 active:scale-[0.98] md:min-w-[205px]"
+              className="group flex min-h-[56px] w-full items-center justify-center gap-3 rounded-xl bg-[#008C57] px-6 text-sm font-bold text-white transition-all duration-300 hover:bg-[#19B866] hover:shadow-lg hover:shadow-[#008C57]/20 active:scale-[0.98] sm:min-h-[64px] sm:rounded-[20px] md:min-w-[190px] lg:min-w-[205px]"
             >
               <Search
-                size={20}
+                size={21}
+                strokeWidth={2}
                 className="transition-transform duration-300 group-hover:scale-110"
               />
-
               {t.book}
             </button>
           </div>

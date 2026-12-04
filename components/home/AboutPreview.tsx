@@ -1,17 +1,9 @@
-
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "framer-motion";
-import {
-  ArrowRight,
-  ArrowUp,
-} from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUp } from "lucide-react";
 import { useLocale } from "@/components/anguageProvider";
 
 export default function AboutPreview() {
@@ -22,9 +14,9 @@ export default function AboutPreview() {
           guide: "O seu guia em São Vicente",
           eyebrow: "Sobre nós",
           title: "São Vicente",
-          highlight: "ao seu ritmo.",
+          highlight: "ao seu ritmo",
           description:
-            "A Trans Tour Green Monte nasceu da paixão do José Mindelo pela sua ilha. Passeios guiados, transfers e experiências pensadas para mostrar o melhor de São Vicente e Santo Antão — com conforto, confiança e a verdadeira hospitalidade cabo-verdiana.",
+            "A Trans Tour Green Monte nasceu da paixão do José Mindelo pela sua ilha. Passeios guiados, transfers e experiências pensadas para mostrar o melhor de São Vicente e Santo Antão com conforto, confiança e a verdadeira hospitalidade cabo-verdiana.",
           mission: "A nossa missão",
           missionText:
             "Proporcionar experiências turísticas autênticas e memoráveis, através de passeios personalizados, transporte seguro e atendimento próximo, valorizando a cultura, a natureza e a hospitalidade de Cabo Verde.",
@@ -77,29 +69,28 @@ export default function AboutPreview() {
       className="relative overflow-hidden bg-[#F5F7F2] py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-14">
-
         {/* IMAGE AREA */}
         <motion.div
           variants={reveal}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="relative mx-auto w-full max-w-[520px] pb-5 sm:pb-6"
+          className="relative mx-auto w-full max-w-[420px] pb-5 sm:pb-6"
         >
           {/* IMAGE CONTAINER */}
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[26px] bg-[#E8EDE6] sm:rounded-[32px]">
 
+          {/* IMAGE CONTAINER */}
+          <div className="relative mx-auto aspect-[5/4] w-full overflow-hidden rounded-2xl  sm:aspect-[4/3] sm:rounded-[28px] lg:aspect-[4/5]">
             <Image
               src="/images/222.jpg"
               alt={content.imageAlt}
               fill
               priority={false}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 520px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 480px"
               className="object-contain object-center"
             />
 
-            {/* SUBTLE OVERLAY */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t  via-transparent to-transparent" />
           </div>
 
           {/* GUIDE CARD */}
@@ -131,7 +122,6 @@ export default function AboutPreview() {
           viewport={{ once: true, amount: 0.2 }}
           className="w-full max-w-[680px] lg:ml-auto"
         >
-
           {/* SECTION LABEL */}
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px w-9 bg-[#008C57]" />
@@ -153,8 +143,6 @@ export default function AboutPreview() {
           <p className="mt-7 text-[15px] leading-8 text-[#526259] sm:text-base lg:text-[17px]">
             {content.description}
           </p>
-
-          
 
           {/* MISSION & VISION */}
           <AnimatePresence initial={false}>
@@ -184,11 +172,8 @@ export default function AboutPreview() {
                 className="overflow-hidden"
               >
                 <div className="grid grid-cols-1 gap-4 pt-8 sm:grid-cols-2">
-
                   {/* MISSION */}
                   <div className="rounded-[22px] border border-[#008C57]/15 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#071C14]/5">
-                    
-
                     <h3 className="text-lg font-bold text-[#071C14]">
                       {content.mission}
                     </h3>
@@ -200,8 +185,6 @@ export default function AboutPreview() {
 
                   {/* VISION */}
                   <div className="rounded-[22px] border border-[#008C57]/15 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#071C14]/5">
-                   
-
                     <h3 className="text-lg font-bold text-[#071C14]">
                       {content.vision}
                     </h3>
@@ -210,32 +193,30 @@ export default function AboutPreview() {
                       {content.visionText}
                     </p>
                   </div>
-
                 </div>
               </motion.div>
             )}
 
             {/* EXPAND BUTTON */}
-          <button
-            type="button"
-            onClick={() => setExpanded((previous) => !previous)}
-            aria-expanded={expanded}
-            aria-controls="about-details"
-            className="group mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#030C08] px-7 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#008C57] hover:shadow-lg hover:shadow-[#008C57]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008C57] focus-visible:ring-offset-4"
-          >
-            {expanded ? content.less : content.more}
+            <button
+              type="button"
+              onClick={() => setExpanded((previous) => !previous)}
+              aria-expanded={expanded}
+              aria-controls="about-details"
+              className="group mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#030C08] px-7 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#008C57] hover:shadow-lg hover:shadow-[#008C57]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008C57] focus-visible:ring-offset-4"
+            >
+              {expanded ? content.less : content.more}
 
-            {expanded ? (
-              <ArrowUp size={17} />
-            ) : (
-              <ArrowRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            )}
-          </button>
+              {expanded ? (
+                <ArrowUp size={17} />
+              ) : (
+                <ArrowRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              )}
+            </button>
           </AnimatePresence>
-
         </motion.div>
       </div>
     </section>

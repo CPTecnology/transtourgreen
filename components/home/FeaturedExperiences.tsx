@@ -15,12 +15,14 @@ const content = {
     title: "Explore as nossas",
     highlight: "experiências",
     button: "Reservar experiência",
+    swipe: "Deslize para descobrir",
   },
   en: {
     eyebrow: "Experiences",
     title: "Explore our",
     highlight: "experiences",
     button: "Book an experience",
+    swipe: "Swipe to discover",
   },
 };
 
@@ -31,12 +33,12 @@ export default function FeaturedExperiences() {
   return (
     <section
       id="experiences"
-      className="relative overflow-hidden  py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
 
         {/* SECTION HEADER */}
-        <div className="mb-14 flex flex-col justify-between gap-8 sm:mb-16 sm:flex-row sm:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-8 sm:mb-16 sm:flex-row sm:items-end">
 
           <div>
             <motion.div
@@ -82,9 +84,32 @@ export default function FeaturedExperiences() {
           </Link>
         </div>
 
-        {/* EXPERIENCE GRID */}
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:items-start lg:gap-6">
+        {/* MOBILE CAROUSEL */}
+        <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 scrollbar-hide sm:-mx-8 sm:px-8 lg:hidden">
+          {experiences.map((experience, index) => (
+            <motion.div
+              key={experience.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+                ease: "easeOut",
+              }}
+              className="min-w-[95%] max-h-[80%]  snap-start sm:w-[48%] sm:min-w-[48%]"
+            >
+              <ExperienceCard
+                experience={experience}
+                index={index}
+                locale={locale}
+              />
+            </motion.div>
+          ))}
+        </div>
 
+        {/* DESKTOP GRID */}
+        <div className="hidden grid-cols-2 gap-7 sm:grid-cols-2 lg:grid lg:grid-cols-4 lg:items-start lg:gap-6">
           {experiences.map((experience, index) => (
             <motion.div
               key={experience.id}
@@ -109,8 +134,12 @@ export default function FeaturedExperiences() {
               />
             </motion.div>
           ))}
-
         </div>
+
+        {/* SWIPE INDICATOR */}
+        <p className="mt-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#008C57] lg:hidden">
+          → {t.swipe} →
+        </p>
 
       </div>
     </section>

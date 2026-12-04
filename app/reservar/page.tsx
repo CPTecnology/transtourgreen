@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import PageBanner from "@/components/PageBanner";
 import FinalCTA from "@/components/home/FinalCTA";
@@ -19,27 +20,50 @@ interface PageProps {
   }>;
 }
 
-export default async function BookingPage({ searchParams }: PageProps) {
+async function BookingContent({ searchParams }: PageProps) {
   const params = await searchParams;
 
   return (
-    <main className="min-h-screen bg-[#F5F7F2]">
+    <BookingForm
+      initialExperience={params.experience ?? ""}
+      initialDate={params.date ?? ""}
+      initialPeople={params.people ?? "2"}
+    />
+  );
+}
+
+function BookingFallback() {
+  return (
+    <div className="mx-auto min-h-[500px] max-w-5xl animate-pulse rounded-3xl bg-white p-8">
+      <div className="mb-8 h-5 w-40 rounded bg-gray-200" />
+      <div className="mb-6 h-8 w-2/3 rounded bg-gray-200" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {[1, 2, 3, 4].map((item) => (
+          <div
+            key={item}
+            className="h-28 rounded-2xl bg-gray-100"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function BookingPage({ searchParams }: PageProps) {
+  return (
+    <main className="min-h-screen bg-white text-white">
       <PageBanner
         breadcrumb={{ PT: "Reservas", EN: "Bookings" }}
         title={{
-          PT: "A sua próxima experiência começa aqui",
-          EN: "Your next experience starts here",
+          PT: "Reserve a sua experiência",
+          EN: "Book your experience",
         }}
-        image="/images/fund2.jpg"
       />
 
-      <BookingForm
-        initialExperience={params.experience ?? ""}
-        initialDate={params.date ?? ""}
-        initialPeople={params.people ?? "2"}
-      />
+      <Suspense fallback={<BookingFallback />}>
+        <BookingContent searchParams={searchParams} />
+      </Suspense>
 
-      <FinalCTA />
     </main>
   );
 }

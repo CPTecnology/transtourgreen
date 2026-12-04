@@ -109,8 +109,7 @@ export default function Hero() {
             </Link>
 
             <a
-              href={whatsappLink}
-              target="_blank"
+              href="/reservar"
               rel="noopener noreferrer"
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/30 bg-black/20 px-8 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#19B866] hover:bg-[#19B866]/15"
             >

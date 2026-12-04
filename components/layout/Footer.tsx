@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -6,15 +5,12 @@ import Link from "next/link";
 import {
   ArrowUp,
   ArrowUpRight,
-  
   MapPin,
   Phone,
   UserRound,
-  MessageCircle,
-  Camera,
 } from "lucide-react";
 import { useLanguage } from "@/components/anguageProvider";
-
+import { SiInstagram } from "react-icons/si";
 const navigation = {
   PT: [
     { label: "Experiências", href: "/experiences" },
@@ -86,12 +82,11 @@ export default function Footer() {
           ],
         };
   const whatsappLink = `https://wa.me/2389940171?text=${encodeURIComponent(
-    t.whatsappMessage
+    t.whatsappMessage,
   )}`;
 
   return (
     <footer className="relative overflow-hidden bg-[#030C08] text-white">
-
       {/* TOP DECORATIVE AREA */}
       <div className="relative h-16 overflow-hidden bg-[#064E36]">
         <div className="absolute -bottom-16 left-[-5%] h-32 w-[110%] rounded-[50%] bg-[#030C08]" />
@@ -101,12 +96,9 @@ export default function Footer() {
 
       {/* FOOTER CONTENT */}
       <div className="mx-auto max-w-[1500px] px-6 pb-8 pt-8 sm:px-10 lg:px-12">
-
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.1fr_1.15fr] lg:gap-10">
-
           {/* BRAND */}
           <div className="max-w-sm">
-
             <Link
               href="/"
               aria-label={`Trans Tour Green Monte - ${
@@ -119,7 +111,7 @@ export default function Footer() {
                 alt="Trans Tour Green Monte"
                 width={150}
                 height={100}
-                className="h-40 w-40 object-contain"
+                className="h-40 w-40 object-contain rounded-4xl"
               />
             </Link>
 
@@ -131,19 +123,7 @@ export default function Footer() {
               {t.description}
             </p>
 
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 inline-flex items-center gap-3 text-sm font-semibold text-[#19B866] transition-colors hover:text-[#6BE5A0]"
-            >
-              {t.contact}
 
-              <ArrowUpRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </a>
           </div>
 
           {/* NAVIGATION */}
@@ -193,7 +173,6 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-5">
-
               <div className="flex items-start gap-3 text-sm text-white/65">
                 <UserRound
                   size={18}
@@ -203,10 +182,7 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-3 text-sm text-white/65">
-                <MapPin
-                  size={18}
-                  className="mt-0.5 shrink-0 text-[#19B866]"
-                />
+                <MapPin size={18} className="mt-0.5 shrink-0 text-[#19B866]" />
                 <span>{t.location}</span>
               </div>
 
@@ -224,55 +200,33 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-sm text-white/65 transition hover:text-[#19B866]"
               >
-                <Camera size={18}  className="shrink-0 text-[#19B866]" />
-                @driver_jose_mindelo
+<SiInstagram
+  size={18}
+  className="shrink-0 text-[#19B866]"
+/>                @driver_jose_mindelo
               </a>
-
-            </div>
-
-            {/* SOCIAL NETWORKS */}
-            <div className="mt-8 flex items-center gap-3">
-
-              <a
-                href="https://www.instagram.com/driver_jose_mindelo/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:border-[#19B866] hover:bg-[#19B866] hover:text-[#03140C]"
-              >
-                <Camera size={18} />
-              </a>
-
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:border-[#19B866] hover:bg-[#19B866] hover:text-[#03140C]"
-              >
-                <MessageCircle size={19} />
-              </a>
-
             </div>
           </div>
-
         </div>
 
         {/* COPYRIGHT */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-
           <p className="text-xs leading-6 text-white/40">
-            © 2026 Trans Tour Green Monte. 
+            © 2026 Trans Tour Green Monte.
             {t.copyright}
           </p>
 
           <p className="text-xs text-white/40">
             {t.developed}{" "}
-            <Link href="https://www.cristianypires.cv" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/70">
+            <Link
+              href="https://www.cristianypires.cv"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/70"
+            >
               Cristiany Pires
             </Link>
           </p>
-
         </div>
       </div>
 
@@ -280,11 +234,10 @@ export default function Footer() {
       <a
         href="#top"
         aria-label={t.backToTop}
-        className="absolute bottom-8 right-8 hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-[#19B866] hover:bg-[#19B866] hover:text-[#03140C] sm:flex"
+        className="absolute bottom-8 right-8 hidden h-11 w-11 items-center justify-center rounded-full  text-[#19B866] transition-all duration-300 hover:-translate-y-1 hover:border-[#19B866] hover:bg-[#19B866] hover:text-[#03140C] sm:flex"
       >
-        <ArrowUp size={19} />
+        <ArrowUp size={22} />
       </a>
-
     </footer>
   );
 }

@@ -1,18 +1,12 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  MapPin,
-  Phone,
-  UserRound,
-  ArrowUpRight,
-  Send,
-} from "lucide-react";
+import { MapPin, Phone, UserRound, ArrowUpRight, Send } from "lucide-react";
 
 import FinalCTA from "@/components/home/FinalCTA";
 import { useLanguage } from "@/components/anguageProvider";
 import PageBanner from "@/components/PageBanner";
+import { SiInstagram } from "react-icons/si";
 
 const content = {
   PT: {
@@ -91,7 +85,7 @@ export default function ContactPageContent() {
       .join("\n");
 
     const url = `https://wa.me/2389940171?text=${encodeURIComponent(
-      whatsappMessage
+      whatsappMessage,
     )}`;
 
     window.open(url, "_blank", "noopener,noreferrer");
@@ -105,9 +99,8 @@ export default function ContactPageContent() {
         image="/images/fund1.jpg"
       />
 
-      <section className="px-6 py-16 sm:px-10 lg:py-24">
+      <section className="px-6 py-16 sm:px-35 lg:py-24">
         <div className="mx-auto grid max-w-[1300px] grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-
           {/* CONTACT INFORMATION */}
           <div>
             <p className="mb-8 max-w-md text-base leading-8 text-[#526259]">
@@ -115,25 +108,22 @@ export default function ContactPageContent() {
             </p>
 
             <div className="space-y-7">
-
               <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#008C57]/10 text-[#008C57]">
-                  <MapPin size={21} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl  text-[#008C57]">
+                  <MapPin size={25} />
                 </div>
 
                 <div>
                   <h3 className="text-sm font-bold text-[#071C14]">
                     {t.location}
                   </h3>
-                  <p className="mt-1 text-sm text-[#526259]">
-                    {t.address}
-                  </p>
+                  <p className="mt-1 text-sm text-[#526259]">{t.address}</p>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#008C57]/10 text-[#008C57]">
-                  <Phone size={21} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl  text-[#008C57]">
+                  <Phone size={25} />
                 </div>
 
                 <div>
@@ -150,7 +140,11 @@ export default function ContactPageContent() {
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#008C57]/10 text-[#008C57]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl  text-[#008C57]">
+                  <SiInstagram
+                    size={25}
+                    className="shrink-0 text-[#008C57]"
+                  />{" "}
                 </div>
 
                 <div>
@@ -164,23 +158,20 @@ export default function ContactPageContent() {
                     className="mt-1 flex items-center gap-1 text-sm text-[#526259] hover:text-[#008C57]"
                   >
                     @driver_jose_mindelo
-                    <ArrowUpRight size={14} />
                   </a>
                 </div>
               </div>
 
               <div className="flex gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#008C57]/10 text-[#008C57]">
-                  <UserRound size={21} />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl  text-[#008C57]">
+                  <UserRound size={25} />
                 </div>
 
                 <div>
                   <h3 className="text-sm font-bold text-[#071C14]">
                     {t.guide}
                   </h3>
-                  <p className="mt-1 text-sm text-[#526259]">
-                    José Mindelo
-                  </p>
+                  <p className="mt-1 text-sm text-[#526259]">José Mindelo</p>
                 </div>
               </div>
             </div>
@@ -201,11 +192,7 @@ export default function ContactPageContent() {
 
           {/* CONTACT FORM */}
           <div className="h-fit rounded-[26px] border border-[#071C14]/5 bg-white p-6 shadow-[0_15px_45px_rgba(0,0,0,0.07)] sm:p-9">
-
             <div className="mb-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#008C57]">
-                {t.breadcrumb}
-              </span>
 
               <h2 className="mt-3 text-2xl font-bold text-[#071C14] sm:text-3xl">
                 {t.sendHeading}
@@ -213,9 +200,11 @@ export default function ContactPageContent() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-
               <div>
-                <label htmlFor="contact-name" className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]">
+                <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]"
+                >
                   {t.name}
                 </label>
 
@@ -231,7 +220,10 @@ export default function ContactPageContent() {
               </div>
 
               <div>
-                <label htmlFor="contact-subject" className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]">
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]"
+                >
                   {t.subject}
                 </label>
 
@@ -246,7 +238,10 @@ export default function ContactPageContent() {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#526259]"
+                >
                   {t.message}
                 </label>
 
@@ -280,7 +275,6 @@ export default function ContactPageContent() {
               </p>
             </form>
           </div>
-
         </div>
       </section>
 

@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   MessageCircle,
+  MapPin,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/anguageProvider";
@@ -38,7 +39,15 @@ export default function Navbar() {
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
+
   const { language, setLanguage } = useLanguage();
+
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setMenuOpen(false);
+  }
+
   const t =
     language === "PT"
       ? {
@@ -50,6 +59,7 @@ export default function Navbar() {
           navigation: "Navegação principal",
           bookingMessage:
             "Olá! Gostaria de obter informações sobre os passeios da Trans Tour Green Monte.",
+          menuEyebrow: "Descubra Cabo Verde",
         }
       : {
           booking: "Book a tour",
@@ -60,12 +70,14 @@ export default function Navbar() {
           navigation: "Main navigation",
           bookingMessage:
             "Hello! I would like information about the tours offered by Trans Tour Green Monte.",
+          menuEyebrow: "Discover Cape Verde",
         };
+
   const bookingLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
     t.bookingMessage
   )}`;
 
-  // Detectar scroll
+  // SCROLL DETECTION
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
@@ -82,57 +94,67 @@ export default function Navbar() {
     };
   }, []);
 
-  // Bloquear scroll quando o menu mobile estiver aberto
+  // LOCK SCROLL AND SUPPORT ESCAPE
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
 
-  // Página ativa
-  const isActive = (href: string) => {
-    const [path] = href.split("#");
+ // ACTIVE PAGE
+const isActive = (href: string) => {
+  if (href.includes("#")) {
+    return false;
+  }
 
-    if (path === "/") {
-      return pathname === "/";
-    }
+  if (href === "/") {
+    return pathname === "/";
+  }
 
-    return pathname === path || pathname.startsWith(`${path}/`);
-  };
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+
+
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "py-3"
-            : "py-4"
-        }`}
-      >
+      {/* NAVBAR */}
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
         <div
-          className={`mx-auto flex max-w-[1500px] items-center justify-between rounded-full px-5 transition-all duration-500 sm:px-7 ${
+          className={`mx-auto flex max-w-[1450px] items-center justify-between rounded-full px-4 transition-all duration-500 sm:px-7 ${
             scrolled
               ? "border border-white/10 bg-[#030C08]/95 py-2 shadow-xl shadow-black/20 backdrop-blur-2xl"
-              : "border border-white/10 bg-black/10 py-2 backdrop-blur-md"
+              : "border border-white/10 bg-black/20 py-2.5 backdrop-blur-xl"
           }`}
         >
           {/* LOGO */}
           <Link
             href="/"
-            aria-label={`Trans Tour Green Monte - ${
-              language === "PT" ? "Início" : "Home"
-            }`}
-            className="relative z-[60] shrink-0 ml-20"
+            aria-label="Trans Tour Green Monte - Home"
+            className="relative z-[60] flex shrink-0 items-center"
           >
             <Image
               src="/images/brand/logoo.png"
               alt="Trans Tour Green Monte"
-              width={120}
-              height={75}
+              width={140}
+              height={88}
               priority
-              className="h-20 w-auto object-contain sm:h-14"
+              className="ml-15 rounded-4xl h-12 w-auto object-contain sm:h-14"
             />
           </Link>
 
@@ -149,14 +171,12 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-3 text-sm font-semibold transition-colors duration-300 ${
+                  className={`relative rounded-full px-4 py-3 text-[13px] font-semibold transition-colors duration-300 ${
                     active
-                      ? "bg-white/10 text-white"
-                      : "text-white/75 hover:bg-white/10 hover:text-white"
+                      ? "text-white"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
-                  {item.label}
-
                   {active && (
                     <motion.span
                       layoutId="navbar-indicator"
@@ -168,25 +188,27 @@ export default function Navbar() {
                       }}
                     />
                   )}
+
+                  {item.label}
                 </Link>
               );
             })}
           </nav>
 
           {/* DESKTOP ACTIONS */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             {/* LANGUAGE */}
-            <div className="flex items-center rounded-full border border-white/20 bg-black/20 p-1">
+            <div className="flex items-center rounded-full border border-white/15 bg-white/5 p-1">
               {(["PT", "EN"] as const).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setLanguage(lang)}
                   aria-pressed={language === lang}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all ${
+                  className={`rounded-full px-3 py-2 text-[11px] font-bold transition-all ${
                     language === lang
                       ? "bg-[#19B866] text-[#03140C]"
-                      : "text-white/70 hover:text-white"
+                      : "text-white/65 hover:text-white"
                   }`}
                 >
                   {lang}
@@ -196,27 +218,27 @@ export default function Navbar() {
 
             {/* BOOKING */}
             <a
-              href={bookingLink}
-              target="_blank"
+              href="/reservar"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#19B866] px-6 py-3 text-sm font-semibold text-[#03140C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#35D481] hover:shadow-lg hover:shadow-[#19B866]/20"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#19B866] px-6 py-3 text-[13px] font-bold text-[#03140C] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#35D481] hover:shadow-lg hover:shadow-[#19B866]/20"
             >
               {t.booking}
 
               <ArrowUpRight
-                size={17}
+                size={16}
                 className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
           </div>
 
-          {/* MOBILE BUTTON */}
+          {/* MOBILE MENU BUTTON */}
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
-            className="relative z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
+            aria-controls="mobile-navigation"
+            className="relative z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 xl:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -226,7 +248,7 @@ export default function Navbar() {
                 exit={{ opacity: 0, rotate: 90 }}
                 transition={{ duration: 0.18 }}
               >
-                {menuOpen ? <X size={23} /> : <Menu size={23} />}
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
               </motion.span>
             </AnimatePresence>
           </button>
@@ -237,14 +259,30 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            id="mobile-navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-[#030C08] px-7 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#030C08] px-7 pb-8 pt-28 xl:hidden"
           >
-            {/* DECORATIVE LIGHT */}
+            {/* BACKGROUND DECORATION */}
             <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#19B866]/10 blur-[100px]" />
+
+            <div className="pointer-events-none absolute -left-32 bottom-20 h-72 w-72 rounded-full bg-[#19B866]/5 blur-[100px]" />
+
+            {/* MENU INTRO */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="relative mb-8"
+            >
+              <span className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#35D481]">
+                <span className="h-px w-8 bg-[#19B866]" />
+                {t.menuEyebrow}
+              </span>
+            </motion.div>
 
             {/* NAVIGATION */}
             <nav className="relative flex flex-1 flex-col justify-center">
@@ -254,24 +292,28 @@ export default function Navbar() {
                 return (
                   <motion.div
                     key={item.href}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -25 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.06 }}
+                    transition={{
+                      delay: 0.08 + index * 0.07,
+                      duration: 0.4,
+                    }}
                   >
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`group flex items-center justify-between border-b border-white/10 py-4 text-xl font-semibold transition-colors ${
+                      aria-current={active ? "page" : undefined}
+                      className={`group flex items-center justify-between border-b border-white/10 py-5 text-2xl font-semibold tracking-tight transition-colors ${
                         active
-                          ? "text-[#19B866]"
-                          : "text-white hover:text-[#19B866]"
+                          ? "text-[#35D481]"
+                          : "text-white hover:text-[#35D481]"
                       }`}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
 
                       <ArrowUpRight
-                        size={19}
-                        className="text-white/30 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#19B866]"
+                        size={21}
+                        className="text-white/30 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#35D481]"
                       />
                     </Link>
                   </motion.div>
@@ -280,47 +322,59 @@ export default function Navbar() {
             </nav>
 
             {/* MOBILE FOOTER */}
-            <div className="relative space-y-6">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setLanguage("PT")}
-                  className={`rounded-full border px-5 py-2 text-sm ${
-                    language === "PT"
-                      ? "border-[#19B866] bg-[#19B866] text-[#03140C]"
-                      : "border-white/20 text-white"
-                  }`}
-                >
-                  Português
-                </button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35 }}
+              className="relative mt-10 space-y-6"
+            >
+              {/* LANGUAGE SELECTOR */}
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  Language
+                </span>
 
-                <button
-                  type="button"
-                  onClick={() => setLanguage("EN")}
-                  className={`rounded-full border px-5 py-2 text-sm ${
-                    language === "EN"
-                      ? "border-[#19B866] bg-[#19B866] text-[#03140C]"
-                      : "border-white/20 text-white"
-                  }`}
-                >
-                  English
-                </button>
+                <div className="flex items-center gap-2">
+                  {(["PT", "EN"] as const).map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => setLanguage(lang)}
+                      aria-pressed={language === lang}
+                      className={`rounded-full border px-5 py-2 text-xs font-bold transition-all ${
+                        language === lang
+                          ? "border-[#19B866] bg-[#19B866] text-[#03140C]"
+                          : "border-white/20 text-white hover:border-white/50"
+                      }`}
+                    >
+                      {lang === "PT" ? "Português" : "English"}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <a
-                href={bookingLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-3 rounded-full bg-[#19B866] py-4 font-semibold text-[#03140C] transition hover:bg-[#35D481]"
-              >
-                <MessageCircle size={19} />
-                {t.mobileBooking}
-              </a>
+              {/* WHATSAPP BOOKING */}
+              <Link
+  href="/reservar"
+  onClick={() => setMenuOpen(false)}
+  className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#19B866] py-4 text-sm font-bold text-[#03140C] transition-all duration-300 hover:bg-[#35D481] hover:shadow-lg hover:shadow-[#19B866]/20"
+>
+  <MessageCircle size={19} />
 
-              <p className="text-center text-xs text-white/40">
+  {t.mobileBooking}
+
+  <ArrowUpRight
+    size={20}
+    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+  />
+</Link>
+
+              {/* LOCATION */}
+              <div className="flex items-center justify-center gap-2 text-xs text-white/40">
+                <MapPin size={14} className="text-[#19B866]" />
                 {t.location}
-              </p>
-            </div>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

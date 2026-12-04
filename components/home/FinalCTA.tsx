@@ -10,19 +10,19 @@ import { useLocale } from "@/components/anguageProvider";
 const translations = {
   pt: {
     title: "A sua próxima aventura",
-    highlight: "começa aqui.",
+    highlight: "começa aqui",
     description:
       "Deixe-nos ajudar a descobrir São Vicente ao seu ritmo.",
-    contact: "Contactar",
+    contact: "Reservar agora",
     experiences: "Ver experiências",
     imageAlt: "Vista panorâmica da cidade de Mindelo, São Vicente",
   },
   en: {
     title: "Your next adventure",
-    highlight: "starts here.",
+    highlight: "starts here",
     description:
       "Let us help you discover São Vicente at your own pace.",
-    contact: "Contact us",
+    contact: "Reserve now",
     experiences: "Explore experiences",
     imageAlt: "Panoramic view of Mindelo, São Vicente",
   },
@@ -75,12 +75,12 @@ export default function FinalCTA() {
         </h2>
 
         {/* HIGHLIGHT */}
-        <p className="mt-[-2px] font-serif text-3xl italic text-[#19B866] sm:text-4xl">
+        <p className="mt-[-2px] font-serif text-4xl italic text-[#19B866] sm:text-5xl">
           {content.highlight}
         </p>
 
         {/* DESCRIPTION */}
-        <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-white/85 sm:text-sm">
+        <p className="mx-auto mt-3 max-w-lg text-xs leading-6 text-white/85 sm:text-base">
           {content.description}
         </p>
 
@@ -88,7 +88,7 @@ export default function FinalCTA() {
         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
 
           <Link
-            href={whatsappLink}
+            href="/reservar"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#19B866] px-7 text-xs font-bold text-[#03140C] transition-all duration-300 hover:-translate-y-1 hover:bg-[#35D481] hover:shadow-lg hover:shadow-[#19B866]/30"
