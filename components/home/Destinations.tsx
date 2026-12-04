@@ -131,7 +131,7 @@ export default function Destinations() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-10 text-center sm:mb-12"
+          className=" text-center sm:mb-12"
         >
           <div className="mb-3 flex items-center justify-center gap-3">
             <span className="h-px w-7 bg-[#008C57]" />
@@ -152,19 +152,21 @@ export default function Destinations() {
         </motion.div>
 
         {/* MOBILE DESTINATIONS CAROUSEL */}
-        <div className="-mx-6 lg:hidden">
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scrollbar-hide">
+        <div className="-mx-5 lg:hidden">
+          <div className="flex snap-x snap-mandatory gap-4  overflow-x-auto px-3 m-5  scrollbar-hide">
+            {/* MOBILE DESTINATIONS CAROUSEL */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mt-4 lg:hidden"
+        >
+          <div className="-mx-6 flex snap-x snap-proximity scroll-px-6 gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-6 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] sm:-mx-10 sm:scroll-px-10 sm:px-10">
             {content.places.map((place, index) => (
-              <motion.article
+              <article
                 key={place.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
-                }}
-                className="group relative h-[430px] w-[84%] min-w-[84%] snap-start overflow-hidden rounded-[24px] bg-[#071C14] shadow-lg sm:h-[480px] sm:w-[65%] sm:min-w-[65%]"
+                className="group relative h-[350px] w-[84%] min-w-[84%] shrink-0 snap-start overflow-hidden rounded-[24px] bg-[#071C14] shadow-lg sm:h-[480px] sm:w-[65%] sm:min-w-[65%]"
               >
                 {/* IMAGE */}
                 <Image
@@ -173,7 +175,7 @@ export default function Destinations() {
                   fill
                   priority={index === 0}
                   sizes="(max-width: 640px) 84vw, 65vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="pointer-events-none object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
                 {/* GRADIENT */}
@@ -213,7 +215,7 @@ export default function Destinations() {
                     {String(content.places.length).padStart(2, "0")}
                   </p>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
 
@@ -223,8 +225,12 @@ export default function Destinations() {
             <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#008C57]">
               {locale === "pt" ? "Deslize para explorar" : "Swipe to explore"}
             </p>
-            <span className="h-px w-8 bg-[#008C57]/40" />
           </div>
+        </motion.div>
+          </div>
+            <span className="h-px w-8 bg-[#008C57]/40" />
+
+          
         </div>
 
         {/* DESKTOP DESTINATIONS GRID */}

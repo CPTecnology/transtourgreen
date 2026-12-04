@@ -15,7 +15,7 @@ export default function Home() {
         <BookingSearch />
       </section>
 
-      <section className=" pt-10 px-10 lg:px-12">
+      <section className=" pt-10 px-5 lg:px-12">
         <FeaturedExperiences />
       </section>
 

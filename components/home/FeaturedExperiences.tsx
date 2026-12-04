@@ -33,13 +33,11 @@ export default function FeaturedExperiences() {
   return (
     <section
       id="experiences"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      className="relative overflow-x-clip py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-
         {/* SECTION HEADER */}
-        <div className="mb-6 flex flex-col justify-between gap-8 sm:mb-16 sm:flex-row sm:items-end">
-
+        <div className=" flex flex-col justify-between gap-8 sm:mb-16 sm:flex-row sm:items-end">
           <div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -84,29 +82,27 @@ export default function FeaturedExperiences() {
           </Link>
         </div>
 
-        {/* MOBILE CAROUSEL */}
-        <div className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 scrollbar-hide sm:-mx-8 sm:px-8 lg:hidden">
+  <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="-mx-5 flex w-[calc(100%+2.5rem)] snap-x mt-10 snap-proximity scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-6 select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] [&_a]:[-webkit-user-drag:none] [&_img]:pointer-events-none sm:-mx-8 sm:w-[calc(100%+4rem)] sm:scroll-px-8 sm:gap-5 sm:px-8 lg:hidden"
+        >
           {experiences.map((experience, index) => (
-            <motion.div
+            <div
               key={experience.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                ease: "easeOut",
-              }}
-              className="min-w-[95%] max-h-[80%]  snap-start sm:w-[48%] sm:min-w-[48%]"
+              className="w-[88%] shrink-0 snap-start sm:w-[48%]"
             >
               <ExperienceCard
                 experience={experience}
                 index={index}
                 locale={locale}
               />
-            </motion.div>
+            </div>
           ))}
-        </div>
+        </motion.div>
+
 
         {/* DESKTOP GRID */}
         <div className="hidden grid-cols-2 gap-7 sm:grid-cols-2 lg:grid lg:grid-cols-4 lg:items-start lg:gap-6">
